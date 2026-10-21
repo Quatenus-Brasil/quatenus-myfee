@@ -27,7 +27,7 @@ const ContractItems = ({ contractItems, contract, loading }) => {
 
   const getItemMonthsLeft = (item) => {
     if (item.QbmItemCode.includes("CHIP") || item.QbmItemCode.includes("WEB")) {
-      const chipFidelity = chipFidelities[`${item.QbmItemCode}-${item.NetValue / item.Quantity}`];
+      const chipFidelity = chipFidelities[`${item.QbmItemCode}-${item.NetValue}`];
       return chipFidelity
         ? {
             totalMonths: chipFidelity,
