@@ -119,7 +119,7 @@ const ContractItems = ({ contractItems, contract, loading }) => {
       const itemId = `${item.QbmItemCode}-${item.NetValue}`;
       const itemMonthsLeft = getItemMonthsLeft(item);
       const quantity = quantities[itemId] ?? item.Quantity;
-      const percentage = percentages[itemId] ?? 50;
+      const percentage = percentages[itemId] ?? getDefaultPercentage(itemMonthsLeft);
       const fee = fees[itemId] ?? 300;
       const fine = calculateFine(item, itemId, itemMonthsLeft);
       const total = calculateTotal(item, itemId, itemMonthsLeft);
@@ -207,9 +207,11 @@ const ContractItems = ({ contractItems, contract, loading }) => {
     return (Number(item.NetValue) / originalQuantity) * quantity;
   };
 
+  const getDefaultPercentage = (monthsLeftData) => (monthsLeftData.totalMonths > 0 ? 50 : 0);
+
   const calculateFine = (item, itemId, monthsLeftData) => {
     const netValue = calculateNetValue(item, itemId);
-    const percentage = percentages[itemId] ?? 50;
+    const percentage = percentages[itemId] ?? getDefaultPercentage(monthsLeftData);
     const totalMonths = monthsLeftData.totalMonths;
     return totalMonths * netValue * (percentage / 100);
   };
@@ -382,7 +384,7 @@ const ContractItems = ({ contractItems, contract, loading }) => {
                                   <input
                                     className="form-control form-control-sm"
                                     type="number"
-                                    value={percentages[itemId] ?? 50}
+                                    value={percentages[itemId] ?? getDefaultPercentage(itemMonthsLeft)}
                                     onChange={(e) => handlePercentageChange(itemId, e.target.value)}
                                     style={{ width: "60px" }}
                                   />
